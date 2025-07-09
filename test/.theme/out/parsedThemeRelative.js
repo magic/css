@@ -1,8 +1,8 @@
-[
+;[
   [
-    "body",
+    'body',
     {
-      "color": "orange"
-    }
-  ]
+      color: 'orange',
+    },
+  ],
 ]
