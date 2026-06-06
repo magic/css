@@ -693,6 +693,10 @@ update dependencies
 
 update dependencies
 
-#### 0.7.59 - unreleased
+#### 0.7.59
+
+- update dependencies
+
+#### 0.7.60 - unreleased
 
 ...
