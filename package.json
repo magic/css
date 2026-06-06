@@ -37,13 +37,13 @@
   },
   "main": "src/index.mjs",
   "dependencies": {
-    "@magic/cases": "0.0.11",
-    "@magic/deep": "0.1.20",
-    "@magic/fs": "0.0.37",
-    "@magic/log": "0.1.21",
-    "@magic/types": "0.1.35",
+    "@magic/cases": "0.0.13",
+    "@magic/deep": "0.1.21",
+    "@magic/fs": "0.0.38",
+    "@magic/log": "0.1.22",
+    "@magic/types": "0.1.37",
     "autoprefixer": "10.5.0",
-    "postcss": "8.5.14"
+    "postcss": "8.5.15"
   },
   "devDependencies": {
     "@magic-modules/git-badges": "0.0.12",
@@ -53,7 +53,7 @@
     "@magic-themes/docs": "0.0.15",
     "@magic/core": "0.0.158",
     "@magic/format": "0.0.73",
-    "@magic/test": "0.3.8"
+    "@magic/test": "0.3.12"
   },
   "keywords": [
     "css-in-js",
