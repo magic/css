@@ -39,11 +39,11 @@
   "dependencies": {
     "@magic/cases": "0.0.14",
     "@magic/deep": "0.1.22",
-    "@magic/fs": "0.0.39",
+    "@magic/fs": "0.0.40",
     "@magic/log": "0.1.23",
-    "@magic/types": "0.1.38",
-    "autoprefixer": "10.5.2",
-    "postcss": "8.5.16"
+    "@magic/types": "0.1.39",
+    "autoprefixer": "10.5.4",
+    "postcss": "8.5.23"
   },
   "devDependencies": {
     "@magic-modules/git-badges": "0.0.12",
@@ -52,8 +52,8 @@
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
     "@magic/core": "0.0.159",
-    "@magic/format": "0.0.74",
-    "@magic/test": "0.3.21"
+    "@magic/format": "0.0.75",
+    "@magic/test": "0.3.24"
   },
   "keywords": [
     "css-in-js",
@@ -65,5 +65,9 @@
       "name": "jascha ehrenreich",
       "github": "jaeh"
     }
-  ]
+  ],
+  "allowScripts": {
+    "canvas@3.2.3": true,
+    "@swc/core@1.15.43": true
+  }
 }
