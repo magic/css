@@ -701,6 +701,10 @@ update dependencies
 
 - update dependencies
 
-#### 0.7.61 - unreleased
+#### 0.7.61
+
+- update dependencies
+
+#### 0.7.62 - unreleased
 
 ...
