@@ -670,6 +670,26 @@ update dependencies
 
 #### 0.7.57
 
+update dependencies
+
+#### 0.7.58
+
+update dependencies
+
+#### 0.7.59
+
+- update dependencies
+
+#### 0.7.60
+
+- update dependencies
+
+#### 0.7.61
+
+- update dependencies
+
+#### 0.7.62
+
 - add exported utility functions: `css.classes()`, `css.ids()`, `css.selectors()`, `css.write()`, `css.minify()`
 - CLI: support `index.ts` theme files (prefer `index.js`, fall back to `index.ts`)
 - CLI: graceful error for empty themes (`EMPTY_THEME`)
@@ -678,6 +698,6 @@ update dependencies
 - fix: @font-face parsing when `url` is not a string
 - update dependencies
 
-#### 0.7.58 - unreleased
+#### 0.7.63 - unreleased
 
 ...
