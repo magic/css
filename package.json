@@ -15,7 +15,10 @@
     "dev": "magic dev --watch src",
     "format": "f -w --exclude docs",
     "test": "t --exclude docs example config.js",
-    "calls": "calls"
+    "lint": "lint",
+    "tsc": "tsc --noEmit",
+    "tsc:test": "tsc --noEmit -p tsconfig.test.json",
+    "check": "npm run tsc && npm run tsc:test && npm run lint"
   },
   "bin": {
     "mcss": "src/bin/index.js",
@@ -54,7 +57,8 @@
     "@magic/core": "0.0.161",
     "@magic/format": "0.0.79",
     "@magic/lint": "0.0.5",
-    "@magic/test": "0.3.56"
+    "@magic/test": "0.3.56",
+    "typescript": "npm:@typescript/typescript6"
   },
   "keywords": [
     "css-in-js",
