@@ -6,7 +6,7 @@ import cli from '@magic/cli'
 import fs from '@magic/fs'
 import log from '@magic/log'
 
-import css from '../index.mjs'
+import css from '../index.js'
 
 const cwd = process.cwd()
 
@@ -79,11 +79,18 @@ const run = async () => {
 
   const result = await css(theme)
 
+  if (!result) {
+    log.error('EMPTY_THEME', 'The theme is empty, there is no css to generate.')
+    return
+  }
+
   if (commands.full) {
     const style = JSON.stringify(result, null, 2)
     maybeWrite({ args, commands, style })
   } else if (commands.stringify) {
-    const style = args.hasOwnProperty('minified') ? result.minified : result.css
+    const style = Object.prototype.hasOwnProperty.call(args, 'minified')
+      ? result.minified
+      : result.css
     maybeWrite({ args, commands, style })
   } else if (commands.parse) {
     const style = JSON.stringify(result.parsed, null, 2)

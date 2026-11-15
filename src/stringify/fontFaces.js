@@ -2,7 +2,7 @@ import is from '@magic/types'
 import deep from '@magic/deep'
 import log from '@magic/log'
 
-import { recurseStringify } from './recurseStringify.mjs'
+import { recurseStringify } from './recurseStringify.js'
 
 export const fontFileTypes = {
   eot: url => `src: url('${url}.eot'); src: url('${url}.eot#iefix') format('embedded-opentype')`,
@@ -16,7 +16,19 @@ const fontV1 = (name, font) => {
   log.warn('W_DEPRECATED', 'font name', font.family, 'is declared in a deprecated way.')
   log('See: https://magic.github.io/css/#styles-webfonts for more information.')
 
-  let { family, url, types = 'woff2', weights = 400, styles = 'normal', ...rest } = font
+  const {
+    family,
+    url: fontUrl,
+    types: fontTypes = 'woff2',
+    weights: fontWeights = 400,
+    styles: fontStyles = 'normal',
+    ...rest
+  } = font
+
+  let url = fontUrl
+  let types = fontTypes
+  let weights = fontWeights
+  let styles = fontStyles
 
   if (!url.endsWith('/')) {
     url += '/'
@@ -67,7 +79,10 @@ const fontV1 = (name, font) => {
 }
 
 const fontV2 = (name, font) => {
-  let { family, url, types = 'woff2', styles, ...rest } = font
+  const { family, styles, url: fontUrl, types: fontTypes = 'woff2', ...rest } = font
+
+  let url = fontUrl
+  let types = fontTypes
 
   if (!url.endsWith('/')) {
     url += '/'
@@ -122,7 +137,9 @@ const fontV2 = (name, font) => {
 
 export const fontFaces = ({ res, name, items }) => {
   if (is.array(items)) {
-    const fontStrings = items.map(font => {
+    /** @type {any[]} */
+    const fonts = items
+    const fontStrings = fonts.map(font => {
       if (is.objectNative(font.styles)) {
         return fontV2(name, font)
       } else {

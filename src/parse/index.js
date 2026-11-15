@@ -2,7 +2,7 @@ import is from '@magic/types'
 import deep from '@magic/deep'
 import log from '@magic/log'
 
-import getSelector from './getSelector.mjs'
+import getSelector from './getSelector.js'
 
 const recurseParse = (mod, opts) => {
   if (is.function(mod)) {
@@ -36,7 +36,7 @@ const recurseParse = (mod, opts) => {
   } else if (parent.startsWith('@font-face')) {
     // handle font face declarations that are expected to expand
     let i = items
-    if (is.string(items.url)) {
+    if (is.objectNative(items) && is.string(items.url)) {
       i = [items]
     }
 
@@ -74,19 +74,23 @@ const isStyle = style => style && style.length === 2 && is.string(style[0]) && i
  * [[key, styles], [key, styles]],
  * deep.flatten would return [key, styles, key, styles]
  */
+/**
+ * @param {any} a
+ * @returns {any}
+ */
 const flat = a => {
   if (isStyle(a)) {
     const [k, v] = a
     return [k, flat(v)]
   } else if (is.array(a)) {
     let flattened = []
-    a.forEach(b => {
-      if (is.array(b)) {
-        if (isStyle(b)) {
-          flattened.push(b)
+    a.forEach(item => {
+      if (is.array(item)) {
+        if (isStyle(item)) {
+          flattened.push(item)
         } else {
-          b = flat(b)
-          flattened = [...flattened, ...b]
+          const flatItem = flat(item)
+          flattened = [...flattened, ...flatItem]
         }
       }
     })

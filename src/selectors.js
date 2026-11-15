@@ -1,7 +1,7 @@
 import is from '@magic/types'
 import deep from '@magic/deep'
 
-import parse from './parse/index.mjs'
+import parse from './parse/index.js'
 
 const recurseSelectors = mod => {
   let res

@@ -1,5 +1,5 @@
 import fs from '@magic/fs'
-import stringify from './stringify/index.mjs'
+import stringify from './stringify/index.js'
 
 const write = async (style, opts = {}) => {
   if (!opts.OUTFILE) {

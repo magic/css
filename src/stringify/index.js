@@ -1,10 +1,10 @@
 import postcss from 'postcss'
 import autoprefixer from 'autoprefixer'
 
-import parse from '../parse/index.mjs'
-import recurseStringify from './recurseStringify.mjs'
+import parse from '../parse/index.js'
+import recurseStringify from './recurseStringify.js'
 
-import { fontFaces } from './fontFaces.mjs'
+import { fontFaces } from './fontFaces.js'
 
 const keyframes = ({ name, items, plugins }) => `${name} { ${recurseStringify(items, plugins)} }\n`
 const mediaqueries = ({ name, items, plugins }) =>

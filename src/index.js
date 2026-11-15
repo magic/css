@@ -1,13 +1,13 @@
 import is from '@magic/types'
 
-import parse from './parse/index.mjs'
-import stringify from './stringify/index.mjs'
-import write from './write.mjs'
-import minify from './minify.mjs'
-import selectors from './selectors.mjs'
+import parse from './parse/index.js'
+import stringify from './stringify/index.js'
+import write from './write.js'
+import minify from './minify.js'
+import selectors from './selectors.js'
 
-const classes = style => selectors(style).filter(f => f.startsWith('.'))
-const ids = style => selectors(style).filter(f => f.startsWith('#'))
+const classes = (style, opts) => selectors(style, opts).filter(f => f.startsWith('.'))
+const ids = (style, opts) => selectors(style, opts).filter(f => f.startsWith('#'))
 
 const css = async (style, opts) => {
   if (is.function(style)) {
@@ -26,7 +26,7 @@ const css = async (style, opts) => {
     ids: ids(style, opts),
     selectors: selectors(style, opts),
     parsed: parse(style, opts),
-    minified: minify(css, opts),
+    minified: minify(css),
   }
 }
 

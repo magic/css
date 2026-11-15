@@ -1,6 +1,6 @@
 import is from '@magic/types'
 
-import stringifyProps from './props.mjs'
+import stringifyProps from './props.js'
 
 export const recurseStringify = (res, plugins = [], opts = {}) => {
   if (is.array(res)) {
