@@ -670,7 +670,13 @@ update dependencies
 
 #### 0.7.57
 
-update dependencies
+- add exported utility functions: `css.classes()`, `css.ids()`, `css.selectors()`, `css.write()`, `css.minify()`
+- CLI: support `index.ts` theme files (prefer `index.js`, fall back to `index.ts`)
+- CLI: graceful error for empty themes (`EMPTY_THEME`)
+- TypeScript: comprehensive type definitions in `types/` directory
+- package.json: fix `main` entry point, add `exports` map for ESM module resolution
+- fix: @font-face parsing when `url` is not a string
+- update dependencies
 
 #### 0.7.58 - unreleased
 
