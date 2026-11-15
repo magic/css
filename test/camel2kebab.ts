@@ -1,3 +1,4 @@
+import type { Test } from '@magic/test'
 import cases from '@magic/cases'
 
 export default [
@@ -13,4 +14,4 @@ export default [
     info: 'can snake_case 2 kebab',
   },
   // { fn: cases.kebab('BACKGROUND_COLOR'), expect: 'background-color', info: 'can UPPER_SNAKE 2 kebab' },
-]
+] satisfies Test[]

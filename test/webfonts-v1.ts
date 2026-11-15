@@ -1,4 +1,5 @@
-import css from '../src/index.mjs'
+import { has, type Test } from '@magic/test'
+import css from '../src/index.js'
 
 const fontFamily = {
   '@font-face': {
@@ -9,7 +10,7 @@ const fontFamily = {
   },
 }
 
-const expect = ({ css }) =>
+const expect = ({ css }: { css: string }) =>
   css ===
   [
     '@font-face {',
@@ -53,8 +54,8 @@ export default [
   { fn: async () => await css(fontFamily), expect, info: 'can handle web fonts' },
   {
     fn: async () => await css(fontFamily),
-    expect: ({ css }) => css.includes('/root/'),
+    expect: has.property('css', (t: string) => t.includes('/root/')),
     info: 'setting font-face root dir works',
   },
   { fn: css.stringify(fontV1), expect: fontV1String, info: 'stringify test' },
-]
+] satisfies Test[]

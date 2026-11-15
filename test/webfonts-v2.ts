@@ -1,4 +1,5 @@
-import css from '../src/index.mjs'
+import type { Test } from '@magic/test'
+import css from '../src/index.js'
 
 const fontV2 = {
   '@font-face': {
@@ -40,4 +41,4 @@ const fontV2ExampleString =
 export default [
   { fn: css.stringify(fontV2), expect: fontV2String, info: 'font v2 test' },
   { fn: css.stringify(fontV2Example), expect: fontV2ExampleString, info: 'font v2 docs page test' },
-]
+] satisfies Test[]

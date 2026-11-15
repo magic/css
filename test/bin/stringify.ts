@@ -1,6 +1,7 @@
 import path from 'path'
+import type { Test } from '@magic/test'
 
-import { execCommand } from './.execCommand.mjs'
+import { execCommand } from './.execCommand.js'
 
 const cliPath = path.join(process.cwd(), 'src', 'bin', 'index.js')
 
@@ -61,4 +62,4 @@ export default [
     expect: expectedStringifyStdout,
     info: 'cli can execute stringify without --out',
   },
-]
+] satisfies Test[]

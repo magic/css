@@ -1,4 +1,4 @@
-import css from '../src/index.mjs'
+import css from '../src/index.js'
 
 const styleObject = {
   body: {

@@ -1,6 +1,7 @@
 import path from 'path'
 
-import { execCommand } from './.execCommand.mjs'
+import { execCommand } from './.execCommand.js'
+import type { Test } from '@magic/test'
 
 const cliPath = path.join(process.cwd(), 'src', 'bin', 'index.js')
 
@@ -43,4 +44,4 @@ export default [
     expect: expectedParseContent,
     info: 'cli can handle relative out paths',
   },
-]
+] satisfies Test[]

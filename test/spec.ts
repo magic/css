@@ -1,10 +1,10 @@
-import { is, version, tryCatch } from '@magic/test'
+import { is, version, tryCatch, type Test } from '@magic/test'
 import path from 'path'
 import fs from 'fs'
 
-import css from '../src/index.mjs'
+import css from '../src/index.js'
 
-const style = opts => ({
+const style = (opts: { id: string; test: string }) => ({
   '.className': {
     color: 'orange',
 
@@ -104,4 +104,4 @@ export default [
     fn: canHandleExtensions,
     expect: expectCanHandleExtensions,
   },
-]
+] satisfies Test[]

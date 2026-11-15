@@ -1,4 +1,5 @@
-import css from '../src/index.mjs'
+import type { Test } from '@magic/test'
+import css from '../src/index.js'
 
 const overload = {
   body: {
@@ -14,4 +15,4 @@ export default [
     expect: overloadString,
     info: 'overloading css properties works',
   },
-]
+] satisfies Test[]

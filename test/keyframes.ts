@@ -1,4 +1,5 @@
-import css from '../src/index.mjs'
+import { has, type Test } from '@magic/test'
+import css from '../src/index.js'
 
 const keyframes = {
   '@keyframes testAnim': {
@@ -18,12 +19,12 @@ const expectMinified = '@keyframes testAnim{from{opacity:0}to{opacity:0}}'
 export default [
   {
     fn: css(keyframes),
-    expect: ({ css }) => css === expectCss,
+    expect: has.property('css', expectCss),
     info: 'can handle keyframes and outputs correct css',
   },
   {
     fn: css(keyframes),
-    expect: ({ minified }) => minified === expectMinified,
+    expect: has.property('minified', expectMinified),
     info: 'can handle keyframes and outputs correct minified css',
   },
-]
+] satisfies Test[]

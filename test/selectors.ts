@@ -1,6 +1,6 @@
-import { is } from '@magic/test'
+import { has, is, type Test } from '@magic/test'
 
-import css from '../src/index.mjs'
+import css from '../src/index.js'
 
 const color = 'green'
 
@@ -65,39 +65,39 @@ export default [
   { fn: () => css.classes, expect: is.fn, info: 'css.classes is a function' },
   { fn: () => css.ids, expect: is.fn, info: 'css.selectors is a function' },
   { fn: () => css.selectors, expect: is.fn, info: 'css.ids is a function' },
-  { fn: parsed, expect: t => t.includes('div'), info: 'top level html tags exist' },
-  { fn: parsed, expect: t => t.includes('.topLvl'), info: 'top level css classes exist' },
-  { fn: parsed, expect: t => t.includes('#topLvl'), info: 'top level css ids exist' },
+  { fn: parsed, expect: has.includes('div'), info: 'top level html tags exist' },
+  { fn: parsed, expect: has.includes('.topLvl'), info: 'top level css classes exist' },
+  { fn: parsed, expect: has.includes('#topLvl'), info: 'top level css ids exist' },
 
-  { fn: parsed, expect: t => t.includes('div p'), info: 'nested p in div tags exists' },
-  { fn: parsed, expect: t => t.includes('.topLvl p'), info: 'nested p in class works' },
-  { fn: parsed, expect: t => t.includes('#topLvl p'), info: 'nested p in id works' },
+  { fn: parsed, expect: has.includes('div p'), info: 'nested p in div tags exists' },
+  { fn: parsed, expect: has.includes('.topLvl p'), info: 'nested p in class works' },
+  { fn: parsed, expect: has.includes('#topLvl p'), info: 'nested p in id works' },
 
   {
     fn: parsed,
-    expect: t => t.includes('.topLvl.addedClass'),
+    expect: has.includes('.topLvl.addedClass'),
     info: 'added class in class exists',
   },
   {
     fn: parsed,
-    expect: t => t.includes('.topLvl .nestedClass'),
+    expect: has.includes('.topLvl .nestedClass'),
     info: 'nested class in class exists',
   },
-  { fn: parsed, expect: t => t.includes('.topLvl#addedId'), info: 'added id in class exists' },
-  { fn: parsed, expect: t => t.includes('.topLvl #nestedId'), info: 'nested id in class exists' },
+  { fn: parsed, expect: has.includes('.topLvl#addedId'), info: 'added id in class exists' },
+  { fn: parsed, expect: has.includes('.topLvl #nestedId'), info: 'nested id in class exists' },
 
   {
     fn: parsed,
-    expect: t => t.includes('#topLvl.addedClass'),
+    expect: has.includes('#topLvl.addedClass'),
     info: 'added class in class exists',
   },
   {
     fn: parsed,
-    expect: t => t.includes('#topLvl .nestedClass'),
+    expect: has.includes('#topLvl .nestedClass'),
     info: 'nested class in class exists',
   },
-  { fn: parsed, expect: t => t.includes('#topLvl#addedId'), info: 'added id in class exists' },
-  { fn: parsed, expect: t => t.includes('#topLvl #nestedId'), info: 'nested id in class exists' },
+  { fn: parsed, expect: has.includes('#topLvl#addedId'), info: 'added id in class exists' },
+  { fn: parsed, expect: has.includes('#topLvl #nestedId'), info: 'nested id in class exists' },
   {
     fn: css.selectors(multiSelect),
     expect: ['h1:hover, h1:focus, h2:hover, h2:focus, h3:hover, h3:focus'],
@@ -122,4 +122,4 @@ export default [
     fn: css.selectors(prefixAllWithSpace),
     expect: ['h1 .class1, h2 .class1, h3 .class1, h1 .class2, h2 .class2, h3 .class2'],
   },
-]
+] satisfies Test[]

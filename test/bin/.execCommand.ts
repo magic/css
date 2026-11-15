@@ -1,7 +1,7 @@
 import child_process from 'child_process'
 import { fs, log } from '@magic/test'
 
-const execFile = (p, args = [], opts = {}) =>
+const execFile = (p: string, args: string[] = [], opts = {}) =>
   new Promise((resolve, reject) => {
     child_process.execFile(
       p,
@@ -25,7 +25,14 @@ const execFile = (p, args = [], opts = {}) =>
     )
   })
 
-export const execCommand = props => {
+export const execCommand = (props: {
+  args?: string[]
+  cliPath: string
+  cmd: string
+  expected?: string
+  in: string
+  out?: string
+}) => {
   const { args = [], cliPath, cmd, expected, in: input = process.cwd(), out } = props
 
   return async () => {
