@@ -73,7 +73,7 @@
     "@magic/core": "0.0.161",
     "@magic/format": "0.0.79",
     "@magic/lint": "0.0.5",
-    "@magic/test": "0.3.56",
+    "@magic/test": "0.3.57",
     "typescript": "npm:@typescript/typescript6"
   },
   "engines": {
