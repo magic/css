@@ -1,7 +1,12 @@
 export default css
+/**
+ * @param {any} style
+ * @param {Record<string, any>} [opts]
+ * @returns {Promise<false | { css: string; classes: any; ids: any; selectors: any; parsed: [any, any][]; minified: string }>}
+ */
 declare function css(
   style: any,
-  opts: any,
+  opts?: Record<string, any>,
 ): Promise<
   | false
   | {
@@ -10,7 +15,7 @@ declare function css(
       ids: any
       selectors: any
       parsed: [any, any][]
-      minified: any
+      minified: string
     }
 >
 declare namespace css {
@@ -26,6 +31,16 @@ import parse from './parse/index.js'
 import stringify from './stringify/index.js'
 import write from './write.js'
 import minify from './minify.js'
-declare function classes(style: any, opts: any): any
+/**
+ * @param {any} style
+ * @param {Record<string, any>} [opts]
+ * @returns {any}
+ */
+declare function classes(style: any, opts?: Record<string, any>): any
 import selectors from './selectors.js'
-declare function ids(style: any, opts: any): any
+/**
+ * @param {any} style
+ * @param {Record<string, any>} [opts]
+ * @returns {any}
+ */
+declare function ids(style: any, opts?: Record<string, any>): any

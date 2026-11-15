@@ -6,9 +6,24 @@ import write from './write.js'
 import minify from './minify.js'
 import selectors from './selectors.js'
 
+/**
+ * @param {any} style
+ * @param {Record<string, any>} [opts]
+ * @returns {any}
+ */
 const classes = (style, opts) => selectors(style, opts).filter(f => f.startsWith('.'))
+/**
+ * @param {any} style
+ * @param {Record<string, any>} [opts]
+ * @returns {any}
+ */
 const ids = (style, opts) => selectors(style, opts).filter(f => f.startsWith('#'))
 
+/**
+ * @param {any} style
+ * @param {Record<string, any>} [opts]
+ * @returns {Promise<false | { css: string; classes: any; ids: any; selectors: any; parsed: [any, any][]; minified: string }>}
+ */
 const css = async (style, opts) => {
   if (is.function(style)) {
     style = style(opts)

@@ -4,6 +4,11 @@ import log from '@magic/log'
 
 import getSelector from './getSelector.js'
 
+/**
+ * @param {any} mod
+ * @param {any} opts
+ * @returns {any}
+ */
 const recurseParse = (mod, opts) => {
   if (is.function(mod)) {
     mod = mod(opts)
@@ -26,7 +31,9 @@ const recurseParse = (mod, opts) => {
     return
   }
 
+  /** @type {any[]} */
   let children = []
+  /** @type {Record<string, any>} */
   const props = {}
 
   if (parent.startsWith('@keyframes') || parent.startsWith('@media')) {
@@ -67,6 +74,10 @@ const recurseParse = (mod, opts) => {
   }
 }
 
+/**
+ * @param {any} style
+ * @returns {boolean}
+ */
 const isStyle = style => style && style.length === 2 && is.string(style[0]) && is.object(style[1])
 
 /*
@@ -83,6 +94,7 @@ const flat = a => {
     const [k, v] = a
     return [k, flat(v)]
   } else if (is.array(a)) {
+    /** @type {any[]} */
     let flattened = []
     a.forEach(item => {
       if (is.array(item)) {
@@ -101,6 +113,11 @@ const flat = a => {
 
 /*
  * parse the styles css object into an array of key-value pairs.
+ */
+/**
+ * @param {any} styles
+ * @param {Record<string, any>} [opts]
+ * @returns {any}
  */
 const parse = (styles, opts = {}) => {
   const defaultWidths = {
@@ -131,6 +148,7 @@ const parse = (styles, opts = {}) => {
     log.error('invalid styles received', styles)
   }
 
+  /** @type {[string, any][]} */
   const flattened = flat(styles)
 
   const styleMap = new Map()

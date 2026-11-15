@@ -1,6 +1,10 @@
 import cases from '@magic/cases'
 import is from '@magic/types'
 
+/**
+ * @param {Record<string, any>} props
+ * @returns {string}
+ */
 export const stringifyProps = props =>
   Object.entries(props)
     .map(([k, v]) => {

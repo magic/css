@@ -27,7 +27,7 @@ const { args, commands } = cli({
       stringify: 'convert css in js to css',
     },
     options: {
-      '--in': 'directory with index.js that has a css in js object as default export',
+      '--in': 'directory with index.js (or index.ts) that has a css in js object as default export',
       '--out': 'directory to write output files to. omit to print to stdout',
       '--minified': 'output minified css',
     },
@@ -38,8 +38,15 @@ mcss stringify --in ./styles --out ./css
   },
 })
 
+/**
+ * @param {string} style
+ */
 const logResult = style => log.success('mcss output', `\n\n${style}\n`)
 
+/**
+ * @param {{ args: any, commands: any, style: string }} param0
+ * @returns {Promise<void>}
+ */
 const maybeWrite = async ({ args, commands, style }) => {
   const outFile = commands.stringify ? 'main.css' : 'theme.js'
 
@@ -71,8 +78,10 @@ const run = async () => {
     args.in = path.join(cwd, args.in)
   }
 
-  if (!args.in.endsWith('index.js')) {
-    args.in = path.join(args.in, 'index.js')
+  if (!args.in.endsWith('index.js') && !args.in.endsWith('index.ts')) {
+    // prefer index.js, fall back to index.ts (supported by node >= 22.18 via type stripping)
+    const jsTheme = path.join(args.in, 'index.js')
+    args.in = (await fs.exists(jsTheme)) ? jsTheme : path.join(args.in, 'index.ts')
   }
 
   const { default: theme } = await import(args.in)

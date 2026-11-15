@@ -1,2 +1,6 @@
 export default minify
-declare function minify(style: any): any
+/**
+ * @param {string} style
+ * @returns {string}
+ */
+declare function minify(style: string): string

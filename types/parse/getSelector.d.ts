@@ -1,2 +1,7 @@
 export default getSelector
-declare function getSelector(parent: any, name: any): any
+/**
+ * @param {string} parent
+ * @param {string} name
+ * @returns {string}
+ */
+declare function getSelector(parent: string, name: string): string

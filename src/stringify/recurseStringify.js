@@ -2,6 +2,12 @@ import is from '@magic/types'
 
 import stringifyProps from './props.js'
 
+/**
+ * @param {any} res
+ * @param {any[]} [plugins]
+ * @param {Record<string, any>} [opts]
+ * @returns {any}
+ */
 export const recurseStringify = (res, plugins = [], opts = {}) => {
   if (is.array(res)) {
     const [name, items] = res

@@ -1,3 +1,8 @@
+/**
+ * @param {string} parent
+ * @param {string} name
+ * @returns {string}
+ */
 const getSelector = (parent, name) => {
   name = name.trim()
 

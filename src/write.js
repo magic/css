@@ -1,6 +1,11 @@
 import fs from '@magic/fs'
 import stringify from './stringify/index.js'
 
+/**
+ * @param {any} style
+ * @param {any} [opts]
+ * @returns {Promise<boolean>}
+ */
 const write = async (style, opts = {}) => {
   if (!opts.OUTFILE) {
     throw new Error(

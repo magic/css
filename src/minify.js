@@ -1,3 +1,7 @@
+/**
+ * @param {string} style
+ * @returns {string}
+ */
 const minify = style =>
   style
     // replace newlines after commas to get multiple css classes onto one line

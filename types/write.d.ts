@@ -1,2 +1,7 @@
 export default write
-declare function write(style: any, opts?: {}): Promise<boolean>
+/**
+ * @param {any} style
+ * @param {any} [opts]
+ * @returns {Promise<boolean>}
+ */
+declare function write(style: any, opts?: any): Promise<boolean>

@@ -4,14 +4,25 @@ import log from '@magic/log'
 
 import { recurseStringify } from './recurseStringify.js'
 
+/** @type {Record<string, (url: string, family: string) => string>} */
 export const fontFileTypes = {
+  /** @param {string} url */
   eot: url => `src: url('${url}.eot'); src: url('${url}.eot#iefix') format('embedded-opentype')`,
+  /** @param {string} url */
   woff2: url => `url('${url}.woff2') format('woff2')`,
+  /** @param {string} url */
   woff: url => `url('${url}.woff') format('woff')`,
+  /** @param {string} url */
   ttf: url => `url('${url}.ttf') format('truetype')`,
+  /** @param {string} url @param {string} family */
   svg: (url, family) => `url('${url}.svg#${family}') format('svg')`,
 }
 
+/**
+ * @param {string} name
+ * @param {Record<string, any>} font
+ * @returns {any}
+ */
 const fontV1 = (name, font) => {
   log.warn('W_DEPRECATED', 'font name', font.family, 'is declared in a deprecated way.')
   log('See: https://magic.github.io/css/#styles-webfonts for more information.')
@@ -25,9 +36,13 @@ const fontV1 = (name, font) => {
     ...rest
   } = font
 
+  /** @type {string} */
   let url = fontUrl
+  /** @type {any[]} */
   let types = fontTypes
+  /** @type {any[]} */
   let weights = fontWeights
+  /** @type {any[]} */
   let styles = fontStyles
 
   if (!url.endsWith('/')) {
@@ -62,6 +77,7 @@ const fontV1 = (name, font) => {
         fontFileString = ''
       }
 
+      /** @type {string[]} */
       const fontFileStrings = []
       Object.entries(fontFileTypes).map(([name, fn]) => {
         if (types.includes(name)) {
@@ -78,10 +94,17 @@ const fontV1 = (name, font) => {
   })
 }
 
+/**
+ * @param {string} name
+ * @param {Record<string, any>} font
+ * @returns {any}
+ */
 const fontV2 = (name, font) => {
   const { family, styles, url: fontUrl, types: fontTypes = 'woff2', ...rest } = font
 
+  /** @type {string} */
   let url = fontUrl
+  /** @type {any[]} */
   let types = fontTypes
 
   if (!url.endsWith('/')) {
@@ -98,6 +121,7 @@ const fontV2 = (name, font) => {
     return Object.entries(weights).map(([fontWeight, local]) => {
       const weightStyleUrl = `${url}${family}-${fontWeight}-${fontStyle}`
 
+      /** @type {string[]} */
       const fontFileStrings = []
 
       let fontFileString = ''
@@ -105,7 +129,9 @@ const fontV2 = (name, font) => {
         fontFileString = ''
       }
 
-      local.forEach(l => {
+      /** @type {any[]} */
+      const locals = local
+      locals.forEach(l => {
         fontFileStrings.push(`local('${l}')`)
       })
 
@@ -135,6 +161,10 @@ const fontV2 = (name, font) => {
   return deep.flatten(fontStrings).join('\n')
 }
 
+/**
+ * @param {{ res: string, name: string, items: any }} param0
+ * @returns {any}
+ */
 export const fontFaces = ({ res, name, items }) => {
   if (is.array(items)) {
     /** @type {any[]} */

@@ -76,7 +76,7 @@ const spec = {
 }
 
 export default [
-  ...version(css, spec),
+  ...version(css as unknown as Record<string, unknown>, spec),
   { fn: css, expect: is.object, info: 'css returns an object' },
   { fn: css({ div: { color: 'green' } }), expect: is.object, info: 'css returns an object' },
   { fn: () => css.parse, expect: is.fn, info: 'css.parse is a function' },
