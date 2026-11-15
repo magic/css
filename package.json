@@ -40,7 +40,7 @@
     "clean": "magic clean",
     "serve": "magic serve",
     "dev": "magic dev --watch src",
-    "format": "f -w --exclude docs",
+    "format": "f -w --exclude docs --exclude test/.theme/out",
     "test": "t --exclude docs example config.js",
     "lint": "lint",
     "tsc": "tsc --noEmit",
