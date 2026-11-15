@@ -28,10 +28,18 @@
     "mcss": "src/bin/index.js"
   },
   "files": [
-    "src"
+    "src",
+    "types"
   ],
   "type": "module",
-  "main": "src/index.mjs",
+  "main": "src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "types": "./types/index.d.ts"
+    }
+  },
   "scripts": {
     "start": "t -p",
     "build": "tsc && npm run format",
