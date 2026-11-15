@@ -5,24 +5,9 @@ parse/stringify/write css in js
 [html docs](https://magic.github.io/css/)
 
 [![NPM version][npm-image]][npm-url]
-[![Linux Build Status][travis-image]][travis-url]
-[![Windows Build Status][appveyor-image]][appveyor-url]
-[![Coverage Status][coveralls-image]][coveralls-url]
-[![Greenkeeper badge][greenkeeper-image]][greenkeeper-url]
-[![Known Vulnerabilities][snyk-image]][snyk-url]
 
 [npm-image]: https://img.shields.io/npm/v/@magic/css.svg
 [npm-url]: https://www.npmjs.com/package/@magic/css
-[travis-image]: https://api.travis-ci.com/magic/css.svg?branch=master
-[travis-url]: https://travis-ci.com/magic/css
-[appveyor-image]: https://img.shields.io/appveyor/ci/magic/css/master.svg
-[appveyor-url]: https://ci.appveyor.com/project/magic/css/branch/master
-[coveralls-image]: https://coveralls.io/repos/github/magic/css/badge.svg
-[coveralls-url]: https://coveralls.io/github/magic/css
-[greenkeeper-image]: https://badges.greenkeeper.io/magic/css.svg
-[greenkeeper-url]: https://badges.greenkeeper.io/magic/css.svg
-[snyk-image]: https://snyk.io/test/github/magic/css/badge.svg
-[snyk-url]: https://snyk.io/test/github/magic/css
 
 ##### installation:
 
@@ -281,10 +266,12 @@ const style = {
   },
 }
 
-await css.stringify(
-  style,
-) // minified string
-`.className #id{color:white;}`
+await css.stringify(style) // minified string
+`
+  .className #id {
+    color: white;
+  }
+`
 ```
 
 ##### write to filesystem
@@ -329,15 +316,13 @@ const style = {
   },
 }
 
-await css.stringify(
-  style,
-) // css string
+await css.stringify(style) // css string
 `
-@media screen and (min-width: 500px) {
-  #id {
-    color: green;
+  @media screen and (min-width: 500px) {
+    #id {
+      color: green;
+    }
   }
-}
 `
 ```
 
@@ -353,9 +338,7 @@ const style = {
   },
 }
 
-await css.stringify(
-  style,
-) // css string
+await css.stringify(style) // css string
 `
 @font-face {
   font-family: "font-name";
