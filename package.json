@@ -1,11 +1,37 @@
 {
   "name": "@magic/css",
   "version": "0.7.56",
-  "author": "Wizards & Witches",
   "description": "css in js",
-  "license": "AGPL-3.0",
+  "keywords": [
+    "css",
+    "css-in-js",
+    "magic"
+  ],
   "homepage": "https://magic.github.io/core",
+  "bugs": {
+    "url": "https://github.com/magic/css/issues"
+  },
+  "license": "AGPL-3.0",
+  "author": "Wizards & Witches",
+  "contributors": [
+    {
+      "name": "jascha ehrenreich",
+      "github": "jaeh"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/magic/css.git"
+  },
+  "bin": {
+    "magic-css": "src/bin/index.js",
+    "mcss": "src/bin/index.js"
+  },
+  "files": [
+    "src"
+  ],
   "type": "module",
+  "main": "src/index.mjs",
   "scripts": {
     "start": "t -p",
     "build": "NODE_ENV=production magic build",
@@ -20,25 +46,6 @@
     "tsc:test": "tsc --noEmit -p tsconfig.test.json",
     "check": "npm run tsc && npm run tsc:test && npm run lint"
   },
-  "bin": {
-    "mcss": "src/bin/index.js",
-    "magic-css": "src/bin/index.js"
-  },
-  "engines": {
-    "node": ">=14.15.4"
-  },
-  "engineStrict": true,
-  "files": [
-    "src"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/magic/css.git"
-  },
-  "bugs": {
-    "url": "https://github.com/magic/css/issues"
-  },
-  "main": "src/index.mjs",
   "dependencies": {
     "@magic/cases": "0.0.15",
     "@magic/deep": "0.1.23",
@@ -60,17 +67,10 @@
     "@magic/test": "0.3.56",
     "typescript": "npm:@typescript/typescript6"
   },
-  "keywords": [
-    "css-in-js",
-    "css",
-    "magic"
-  ],
-  "contributors": [
-    {
-      "name": "jascha ehrenreich",
-      "github": "jaeh"
-    }
-  ],
+  "engines": {
+    "node": ">=14.15.4"
+  },
+  "engineStrict": true,
   "allowScripts": {
     "@swc/core@1.15.47": true
   }
