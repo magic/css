@@ -393,7 +393,7 @@ const style = {
     font-family: 'font-name';
     font-style: normal;
     font-weight: normal;
-    src: url('/fonts/font-name-400-normal.eot\');
+    src: url('/fonts/font-name-400-normal.eot');
     src: url('/fonts/font-name-400-normal.eot#iefix') format('embedded-opentype'),',
     url('/fonts/font-name-400-normal.ttf') format('truetype'),',
     url('/fonts/font-name-400-normal.woff') format('woff'),',
