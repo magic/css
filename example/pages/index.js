@@ -25,7 +25,7 @@ export const View = state => [
 
   p([
     'to use this cli from any directory, ',
-    Pre('npm install -g @magic.css'),
+    Pre('npm install -g @magic/css'),
     ' is a useful shortcut.',
     ' after the global install, you can just call `mcss` from anywhere in your terminal to see the help.',
   ]),
@@ -55,7 +55,7 @@ mcss stringify --in ./styles --out ./css
 
   h3({ id: 'api-css' }, 'css (full result)'),
   Pre(`
-import css from 'css'
+import css from '@magic/css'
 
 const style = {
   body: {
@@ -74,7 +74,7 @@ const result = await css(style)
 // returns
 Object {
   // nicely formatted css string
-  css: 'body {\\n  color: green;\\n}\\n.class {\\n  color: orange;\\n}\\n#id{\\n  color: purple;\\n}\\n',
+  css: 'body { color: green; }\\n .class { color: orange; }\\n #id { color: purple; }\\n',
   // minimal whitespace
   minified: 'body{color:green}.class{color:orange}#id{color:purple}',
   // array of used classes if any
@@ -82,9 +82,9 @@ Object {
   // array of used ids if any
   ids: ['#id'],
   // array of used selectors
-  selectors: [],
+  selectors: ['body', '.class', '#id'],
   //ast of this css object
-  parsed: [],
+  parsed: [['body', { color: 'green' }], ['.class', { color: 'orange' }], ['#id', { color: 'purple' }]],
 }`),
 
   h3({ id: 'api-parse' }, 'parse'),
@@ -113,8 +113,8 @@ const style = {
 }
 
 await css.stringify(style)
-// minified string
-\`.className #id{color:white;}\`
+// css string
+\`.className #id { color: white; }\\n\`
 `),
 
   h3({ id: 'api-write' }, 'write to filesystem'),
@@ -128,9 +128,9 @@ const style = {
 }
 
 // writes styles to ./out.css
-css.write(style)
+await css.write(style, { OUTFILE: './out.css' })
 // writes styles to ./outfile.css
-css.write(style, { OUTFILE: './outfile.css' })`),
+await css.write(style, { OUTFILE: './outfile.css' })`),
 
   h2({ id: 'styles' }, 'styles'),
   p([
@@ -192,7 +192,7 @@ const style = {
 
 await css.stringify(style)
 
-// p.class, .class:hover { color: orange; }
+// p.class, .class :hover { color: orange; }
 `),
 
   h3({ id: 'styles-prefix-all-without-space' }, 'prefix all without space'),
@@ -225,7 +225,7 @@ const style = {
 
 await css.stringify(style)
 
-// .class2 #id, #id.class3 { color: orange; }
+// .class2 #id, #id .class3 { color: orange; }
 `),
 
   h3({ id: 'styles-prefix-all-with-space' }, 'prefix all with space'),
@@ -262,7 +262,7 @@ vars.widths = {
 
   Pre(`
 const style = {
-  [\`@media screen and(min-width: \${vars.widths?.tablet || '500px'})\`]: {
+  [\`@media screen and (min-width: \${vars.widths?.tablet || '500px'})\`]: {
     '#id': {
       color: opts.textColor,
     },

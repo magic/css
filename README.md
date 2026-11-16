@@ -22,7 +22,7 @@ parse/stringify/write css in js
 @magic/css includes a cli script that can handle most usecases the internal javascript api allows.
 
 to use this cli from any directory,
-`npm install -g @magic.css` is a useful shortcut.
+`npm install -g @magic/css` is a useful shortcut.
 after the global install, you can just call `mcss` from anywhere in your terminal.
 
 after installation, add:
@@ -75,12 +75,12 @@ const style = {
   },
 }
 
-css(style)
+const result = await css(style)
 
 // returns
 Object {
   // nicely formatted css string
-  css: 'body {\n  color: green;\n}\n.class {\n  color: orange;\n}\n#id{\n  color: purple;\n}\n',
+  css: 'body { color: green; }\n .class { color: orange; }\n #id { color: purple; }\n',
   // minimal whitespace
   minified: 'body{color:green}.class{color:orange}#id{color:purple}',
   // array of used classes if any
@@ -88,12 +88,12 @@ Object {
   // array of used ids if any
   ids: ['#id'],
   // array of used selectors
-  selectors: ['body', '.class', '.id'],
+  selectors: ['body', '.class', '#id'],
   // ast of this css object
   parsed: [
     ['body', { color: 'green' }],
-    ['.class': { color: 'orange' }],
-    ['#id': { color: 'purple' }],
+    ['.class', { color: 'orange' }],
+    ['#id', { color: 'purple' }],
   ],
 }
 ```
@@ -180,7 +180,7 @@ const style = {
 
 await css.stringify(style)
 
-// p.class, .class:hover { color: orange; }
+// p.class, .class :hover { color: orange; }
 ```
 
 ##### prefix all without space
@@ -217,7 +217,7 @@ const style = {
 
 await css.stringify(style)
 
-// .class2 #id, #id.class3 { color: orange; }
+// .class2 #id, #id .class3 { color: orange; }
 ```
 
 ##### prefix all with space
@@ -266,12 +266,8 @@ const style = {
   },
 }
 
-await css.stringify(style) // minified string
-`
-  .className #id {
-    color: white;
-  }
-`
+await css.stringify(style) // css string
+`.className #id { color: white; }\n`
 ```
 
 ##### write to filesystem
@@ -286,7 +282,7 @@ const style = {
 }
 
 // writes styles to ./out.css
-await css.write(style)
+await css.write(style, { OUTFILE: './out.css' })
 
 // writes styles to ./outfile.css
 await css.write(style, { OUTFILE: './outfile.css' })
