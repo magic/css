@@ -27,10 +27,10 @@ declare namespace css {
   export { selectors }
   export { ids }
 }
+import minify from './minify.js'
 import parse from './parse/index.js'
 import stringify from './stringify/index.js'
 import write from './write.js'
-import minify from './minify.js'
 /**
  * @param {any} style
  * @param {Record<string, any>} [opts]

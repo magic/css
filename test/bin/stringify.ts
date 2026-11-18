@@ -1,4 +1,5 @@
 import path from 'path'
+
 import type { Test } from '@magic/test'
 
 import { execCommand } from './.execCommand.js'

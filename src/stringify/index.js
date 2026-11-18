@@ -1,10 +1,8 @@
-import postcss from 'postcss'
 import autoprefixer from 'autoprefixer'
-
+import postcss from 'postcss'
 import parse from '../parse/index.js'
-import recurseStringify from './recurseStringify.js'
-
 import { fontFaces } from './fontFaces.js'
+import recurseStringify from './recurseStringify.js'
 
 /**
  * @param {{ name: string; items: any; plugins: any }} param0

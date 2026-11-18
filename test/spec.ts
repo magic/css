@@ -1,6 +1,7 @@
-import { is, version, tryCatch, type Test } from '@magic/test'
-import path from 'path'
 import fs from 'fs'
+import path from 'path'
+
+import { is, version, tryCatch, type Test } from '@magic/test'
 
 import css from '../src/index.js'
 

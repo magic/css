@@ -1,10 +1,10 @@
 import is from '@magic/types'
 
+import minify from './minify.js'
 import parse from './parse/index.js'
+import selectors from './selectors.js'
 import stringify from './stringify/index.js'
 import write from './write.js'
-import minify from './minify.js'
-import selectors from './selectors.js'
 
 /**
  * @param {any} style

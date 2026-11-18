@@ -1,4 +1,5 @@
 import fs from '@magic/fs'
+
 import stringify from './stringify/index.js'
 
 /**

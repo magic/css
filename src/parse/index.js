@@ -1,6 +1,6 @@
-import is from '@magic/types'
 import deep from '@magic/deep'
 import log from '@magic/log'
+import is from '@magic/types'
 
 import getSelector from './getSelector.js'
 

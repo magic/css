@@ -1,7 +1,8 @@
 import path from 'path'
 
-import { execCommand } from './.execCommand.js'
 import type { Test } from '@magic/test'
+
+import { execCommand } from './.execCommand.js'
 
 const cliPath = path.join(process.cwd(), 'src', 'bin', 'index.js')
 

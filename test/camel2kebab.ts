@@ -1,5 +1,5 @@
-import type { Test } from '@magic/test'
 import cases from '@magic/cases'
+import type { Test } from '@magic/test'
 
 export default [
   { fn: cases.kebab('backgroundColor'), expect: 'background-color', info: 'can camel 2 kebab' },

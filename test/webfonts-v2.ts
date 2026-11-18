@@ -1,4 +1,5 @@
 import type { Test } from '@magic/test'
+
 import css from '../src/index.js'
 
 const fontV2 = {
