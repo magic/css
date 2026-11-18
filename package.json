@@ -71,9 +71,9 @@
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
     "@magic/core": "0.0.161",
-    "@magic/format": "0.0.79",
-    "@magic/lint": "0.0.5",
-    "@magic/test": "0.3.57",
+    "@magic/format": "0.0.82",
+    "@magic/lint": "0.0.6",
+    "@magic/test": "0.3.59",
     "typescript": "npm:@typescript/typescript6"
   },
   "engines": {
@@ -81,6 +81,6 @@
   },
   "engineStrict": true,
   "allowScripts": {
-    "@swc/core@1.15.43": true
+    "@swc/core@1.15.47": true
   }
 }
