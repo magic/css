@@ -694,6 +694,10 @@ update dependencies
 - fix: @font-face parsing when `url` is not a string
 - update dependencies
 
-#### 0.7.63 - unreleased
+#### 0.7.63
+
+- update dependencies
+
+#### 0.7.64 - unreleased
 
 ...
