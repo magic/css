@@ -698,6 +698,14 @@ update dependencies
 
 - update dependencies
 
-#### 0.7.64 - unreleased
+#### 0.7.64
+
+- update dependencies
+
+#### 0.7.65
+
+- update dependencies
+
+#### 0.7.66 - unreleased
 
 ...
