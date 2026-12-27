@@ -58,7 +58,7 @@
   "dependencies": {
     "@magic/cases": "0.0.17",
     "@magic/deep": "0.1.25",
-    "@magic/fs": "0.0.42",
+    "@magic/fs": "0.0.43",
     "@magic/log": "0.1.28",
     "@magic/types": "0.1.45",
     "autoprefixer": "10.7.1",
